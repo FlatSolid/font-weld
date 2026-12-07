@@ -1,0 +1,80 @@
+{
+  "name": "@flatsolid/font-weld",
+  "version": "0.1.0",
+  "description": "Zero-Three.js OpenType font & cursive script welder — auto-welds overlapping letters, floating dots, and multi-line text into single-piece contours, 1:1 mm laser-ready closed SVGs, and 100% watertight Binary STL meshes.",
+  "license": "MIT",
+  "author": "FlatSolid <opensource@flatsolid.org>",
+  "type": "module",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://flatsolid.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlatSolid/font-weld.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FlatSolid/font-weld/issues"
+  },
+  "keywords": [
+    "font-weld",
+    "opentype",
+    "text-to-stl",
+    "cursive-welding",
+    "laser-svg",
+    "clipper2",
+    "watertight",
+    "manifold",
+    "binary-stl",
+    "3d-printing",
+    "laser-cutting",
+    "glowforge",
+    "lightburn",
+    "cricut",
+    "cake-topper",
+    "flatsolid"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:licenses": "node scripts/verify-licenses.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "ci": "npm run typecheck && npm run build && npm test && npm run verify:licenses",
+    "prepublishOnly": "npm run ci"
+  },
+  "dependencies": {
+    "clipper2-js": "^1.2.4",
+    "earcut": "^3.2.4",
+    "opentype.js": "^1.3.4"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.0.0",
+    "@types/node": "^22.15.0",
+    "@types/opentype.js": "^1.3.7",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
